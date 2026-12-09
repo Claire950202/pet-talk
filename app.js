@@ -211,6 +211,16 @@ function navigateTo(viewName) {
   if (viewName === "categories") renderCategoryGrid();
   window.scrollTo(0, 0);
 }
+// 手機版漢堡選單開關
+function toggleMobileMenu() {
+  const navCollapse = document.getElementById("navCollapse");
+  if (navCollapse) navCollapse.classList.toggle("open");
+}
+
+function closeMobileMenu() {
+  const navCollapse = document.getElementById("navCollapse");
+  if (navCollapse) navCollapse.classList.remove("open");
+}
 
 // 5. 多語系切換
 function toggleLanguage() {
