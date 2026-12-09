@@ -590,3 +590,96 @@ input:focus, textarea:focus, select:focus {
   border-radius: 12px;
   border: 1px dashed var(--border-color);
 }
+
+/* =========================================
+   手機版響應式版面優化 (RWD)
+   ========================================= */
+@media (max-width: 680px) {
+  /* 1. 頂部導覽列改為上下雙層排版，避免文字直排擠壓 */
+  .navbar {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  /* 讓 nav-left 展開，方便用 order 重新排列上下順序 */
+  .nav-left {
+    display: contents;
+  }
+
+  /* 第一排左側：品牌名稱（強制不換行） */
+  .nav-brand {
+    order: 1;
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+
+  /* 第一排右側：語言與登入 / 頭像按鈕 */
+  .nav-actions {
+    order: 2;
+    gap: 8px;
+  }
+
+  .nav-actions button {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* 第二排：獨立佔滿一整行的主選單列 */
+  .main-menu {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    background-color: rgba(255, 255, 255, 0.14);
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+  }
+
+  .menu-item {
+    flex: 1;
+    text-align: center;
+    padding: 7px 6px;
+    font-size: 0.9rem;
+    white-space: nowrap; /* 確保「首頁」「寵物朋友圈」「寵物尋家」橫向不折行 */
+  }
+
+  /* 2. 首頁標題與大圓形卡片微調 */
+  .container {
+    padding: 20px 16px;
+  }
+
+  .hero-text {
+    margin-bottom: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 1.45rem;
+  }
+
+  .hero-text p {
+    font-size: 0.9rem;
+  }
+
+  .main-card {
+    padding: 24px 16px;
+  }
+
+  .img-box {
+    width: 210px;
+    height: 210px;
+    margin-bottom: 16px;
+  }
+
+  /* 3. 手機版表單改為單欄直排，輸入框更好打字 */
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .profile-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
