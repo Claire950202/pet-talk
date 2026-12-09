@@ -8,25 +8,31 @@
 </head>
 <body>
 
-  <!-- 頂部主選單導覽列 -->
+  <!-- 頂部主選單導覽列 (電腦版橫排 / 手機版單行 + 漢堡收合選單) -->
   <header class="navbar">
-    <div class="nav-left">
-      <div class="nav-brand" onclick="navigateTo('home')" data-i18n="appName">🐾 PawPal 寵物友伴</div>
-      <nav class="main-menu">
-        <a onclick="navigateTo('home')" id="menu-home" class="menu-item active" data-i18n="menuHome">首頁</a>
-        <a onclick="navigateTo('categories')" id="menu-categories" class="menu-item" data-i18n="menuCommunity">寵物朋友圈</a>
-        <a onclick="navigateTo('adoption')" id="menu-adoption" class="menu-item" data-i18n="menuAdoption">寵物尋家</a>
-      </nav>
+    <div class="nav-top-bar">
+      <div class="nav-brand" onclick="navigateTo('home'); closeMobileMenu();" data-i18n="appName">🐾 PawPal 寵物友伴</div>
+      <!-- 手機版專用：點擊展開選單的漢堡按鈕 -->
+      <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="選單">☰</button>
     </div>
 
-    <div class="nav-actions">
-      <button class="btn-outline" onclick="toggleLanguage()" id="langBtn">English</button>
-      <!-- 未登入顯示登入按鈕 -->
-      <button class="btn-primary" onclick="openLoginModal()" id="loginNavBtn" data-i18n="login">登入</button>
-      <!-- 已登入顯示頭像與個人中心入口 -->
-      <div id="userAvatarNav" class="user-avatar-nav hidden" onclick="openProfile()">
-        <div class="avatar-circle" id="navAvatarText">U</div>
-        <span id="navUsernameText">User</span>
+    <!-- 可收合的導覽項目與功能按鈕區 -->
+    <div class="nav-collapse" id="navCollapse">
+      <nav class="main-menu">
+        <a onclick="navigateTo('home'); closeMobileMenu();" id="menu-home" class="menu-item active" data-i18n="menuHome">首頁</a>
+        <a onclick="navigateTo('categories'); closeMobileMenu();" id="menu-categories" class="menu-item" data-i18n="menuCommunity">寵物朋友圈</a>
+        <a onclick="navigateTo('adoption'); closeMobileMenu();" id="menu-adoption" class="menu-item" data-i18n="menuAdoption">寵物尋家</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="toggleLanguage()" id="langBtn">English</button>
+        <!-- 未登入顯示登入按鈕 -->
+        <button class="btn-primary" onclick="openLoginModal(); closeMobileMenu();" id="loginNavBtn" data-i18n="login">登入</button>
+        <!-- 已登入顯示頭像與個人中心入口 -->
+        <div id="userAvatarNav" class="user-avatar-nav hidden" onclick="openProfile(); closeMobileMenu();">
+          <div class="avatar-circle" id="navAvatarText">U</div>
+          <span id="navUsernameText">User</span>
+        </div>
       </div>
     </div>
   </header>
