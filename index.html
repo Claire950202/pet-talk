@@ -13,7 +13,7 @@
     <div class="nav-top-bar">
       <div class="nav-brand" onclick="navigateTo('home'); closeMobileMenu();" data-i18n="appName">🐾 PawPal 寵物友伴</div>
       <!-- 手機版專用：點擊展開選單的漢堡按鈕 -->
-      <button class="hamburger-btn" onclick="toggleMobileMenu()" aria-label="選單">☰</button>
+      <button class="hamburger-btn" onclick="document.getElementById('navCollapse').classList.toggle('open')" aria-label="選單">☰</button>
     </div>
 
     <!-- 可收合的導覽項目與功能按鈕區 -->
