@@ -312,7 +312,12 @@ function saveAllData() {
   localStorage.setItem("pawpal_adoption", JSON.stringify(adoptionPosts));
 }
 
-// 4. 導覽列與頁面切換
+// 4. 導覽列與手機選單開關
+function closeMobileMenu() {
+  const navCollapse = document.getElementById("navCollapse");
+  if (navCollapse) navCollapse.classList.remove("open");
+}
+
 function navigateTo(viewName) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById(`view-${viewName}`).classList.add("active");
@@ -325,7 +330,7 @@ function navigateTo(viewName) {
   window.scrollTo(0, 0);
 }
 
-// 5. 多語系下拉切換
+// 5. 四國語言切換
 function changeLanguage(selectedLang) {
   currentLang = i18n[selectedLang] ? selectedLang : "zh";
   localStorage.setItem("pawpal_lang", currentLang);
