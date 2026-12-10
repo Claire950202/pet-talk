@@ -285,7 +285,7 @@ button {
   font-weight: bold;
 }
 
-/* 寵物 6 大分類卡片（固定每排 3 個） */
+/* 寵物 6 大分類卡片（固定 3×2 排版＋放大插畫） */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -296,8 +296,8 @@ button {
   position: relative;
   background-color: var(--white);
   border: 2px solid var(--border-color);
-  border-radius: 16px;
-  padding: 18px 12px;
+  border-radius: 18px;
+  padding: 24px 16px 20px;
   text-align: center;
   cursor: pointer;
   transition: all 0.2s;
@@ -327,10 +327,16 @@ button {
 }
 
 .cat-card img {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-  margin-bottom: 10px;
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+.cat-card h3 {
+  font-size: 1.2rem;
+  color: var(--text-dark);
 }
 
 /* 發文區塊與表單 */
@@ -658,6 +664,17 @@ button {
     height: 210px;
   }
 
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .cat-card img {
+    width: 115px;
+    height: 115px;
+    margin-bottom: 10px;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
@@ -666,10 +683,6 @@ button {
   .profile-header-card {
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
-  }
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 14px;
   }
 }
