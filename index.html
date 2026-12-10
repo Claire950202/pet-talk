@@ -25,7 +25,12 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="btn-outline" onclick="toggleLanguage()" id="langBtn">English</button>
+        <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)" aria-label="選擇語言">
+          <option value="zh">🌐 繁體中文</option>
+          <option value="en">🌐 English</option>
+          <option value="ja">🌐 日本語</option>
+          <option value="ko">🌐 한국어</option>
+        </select>
         <button class="btn-primary" onclick="openLoginModal(); document.getElementById('navCollapse').classList.remove('open');" id="loginNavBtn" data-i18n="login">登入</button>
         <div id="userAvatarNav" class="user-avatar-nav hidden" onclick="openProfile(); document.getElementById('navCollapse').classList.remove('open');">
           <div class="avatar-circle" id="navAvatarText">U</div>
