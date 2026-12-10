@@ -27,7 +27,7 @@ body {
   display: none !important;
 }
 
-/* 頂部主選單導覽列 */
+//* 頂部主選單導覽列 */
 .navbar {
   background-color: var(--primary-blue);
   color: var(--white);
@@ -39,20 +39,38 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  flex-wrap: wrap;
-  gap: 10px;
 }
 
-.nav-left {
+.nav-top-bar {
   display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: space-between;
 }
 
 .nav-brand {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: bold;
   cursor: pointer;
+  white-space: nowrap; /* 強制標題永遠保持一行不折行 */
+}
+
+/* 電腦版隱藏漢堡按鈕 */
+.hamburger-btn {
+  display: none;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  font-size: 1.3rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  line-height: 1.2;
+}
+
+.nav-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  margin-left: 24px;
 }
 
 .main-menu {
@@ -66,6 +84,7 @@ body {
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
@@ -77,7 +96,92 @@ body {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+/* =========================================
+   手機版響應式版面優化 (單行標題 + 收合選單)
+   ========================================= */
+@media (max-width: 720px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 16px;
+  }
+
+  .nav-top-bar {
+    width: 100%;
+  }
+
+  .nav-brand {
+    font-size: 1.15rem; /* 手機版字體適中，確保單行不換行 */
+  }
+
+  .hamburger-btn {
+    display: block; /* 手機版顯示右側漢堡按鈕 */
+  }
+
+  /* 預設收起選單，點擊漢堡按鈕才展開 */
+  .nav-collapse {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    margin-left: 0;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    gap: 12px;
+  }
+
+  .nav-collapse.open {
+    display: flex;
+  }
+
+  .main-menu {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .menu-item {
+    display: block;
+    padding: 10px 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-actions {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+
+  .nav-actions button {
+    flex: 1;
+  }
+
+  /* 手機版主內容區與表單微調 */
+  .container {
+    padding: 18px 14px;
+  }
+
+  .hero-text h1 {
+    font-size: 1.4rem;
+  }
+
+  .img-box {
+    width: 210px;
+    height: 210px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .profile-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
 }
 
 /* 導覽列頭像按鈕 */
