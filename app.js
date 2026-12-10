@@ -1,7 +1,7 @@
-// 1. 中英文語言包
+// 1. 四國語言包 (繁體中文、English、日本語、한국어)
 const i18n = {
   zh: {
-    appName: "🐾 PawPal 寵物友伴",
+    appName: "🐾 毛小孩分享平台",
     menuHome: "首頁",
     menuCommunity: "寵物朋友圈",
     menuAdoption: "寵物尋家",
@@ -56,7 +56,7 @@ const i18n = {
     emptyRecords: "目前還沒有任何紀錄喔！"
   },
   en: {
-    appName: "🐾 PawPal",
+    appName: "🐾 Furkids Sharing Platform",
     menuHome: "Home",
     menuCommunity: "Community",
     menuAdoption: "Adoption",
@@ -109,6 +109,116 @@ const i18n = {
     alertPwdChanged: "Password updated successfully!",
     forumSuffix: " Forum",
     emptyRecords: "No records found yet!"
+  },
+  ja: {
+    appName: "🐾 ペット共有プラットフォーム",
+    menuHome: "ホーム",
+    menuCommunity: "ペット広場",
+    menuAdoption: "里親募集",
+    login: "ログイン",
+    logout: "ログアウト",
+    welcomeTitle: "ペットたちの温かい世界へようこそ",
+    welcomeSub: "飼育の経験を共有したり、保護犬・保護猫の新しい家族を探そう",
+    communityTitle: "ペット広場",
+    communityDesc: "飼育のコツ、お悩み相談、可愛い日常をシェア",
+    adoptionTitle: "里親募集（保護動物）",
+    adoptionDesc: "保護動物の里親情報と募集投稿",
+    selectCategory: "ペットカテゴリーを選択",
+    priorityHint: "⭐ 飼っているペットを上位に表示中",
+    myPetBadge: "⭐ うちの子",
+    backCategories: "← カテゴリーに戻る",
+    petNone: "なし",
+    cat: "猫", dog: "犬", hamster: "ハムスター", parrot: "インコ", fish: "魚", others: "その他",
+    topicFood: "フード紹介", topicShare: "日常シェア", topicPetScience: "豆知識", topicHealth: "健康ケア", topicTrain: "しつけ",
+    createPostTitle: "経験をシェア・質問する",
+    postTitlePlaceholder: "タイトルを入力（例：子猫のフード切り替えの注意点は？）",
+    postContentPlaceholder: "飼育の感想や相談したいことを書いてください...",
+    publishBtn: "投稿する",
+    createAdoptTitle: "里親募集情報を投稿する",
+    adoptNamePlaceholder: "名前 / 種類（例：茶トラ猫・レオ）",
+    adoptLocationPlaceholder: "地域（例：東京都渋谷区）",
+    adoptContactPlaceholder: "連絡先（LINE ID やメールアドレス）",
+    adoptDescPlaceholder: "年齢、性格、健康状態、譲渡条件などを入力...",
+    publishAdoptBtn: "募集を投稿",
+    loginModalTitle: "ログイン / 新規登録",
+    loginModalSub: "ニックネームとパスワードを入力して始めましょう",
+    usernamePlaceholder: "ニックネームを入力",
+    passwordPlaceholder: "パスワードを入力",
+    confirmLogin: "ログイン",
+    prefTitle: "🎯 パーソナル設定",
+    prefSub: "興味のあるテーマや飼っているペットを教えてください！",
+    prefTopicsLabel: "1. 見たいテーマ（複数選択可）：",
+    prefPetsLabel: "2. 飼っているペット（広場で上位に表示）：",
+    savePrefBtn: "保存して始める",
+    tabSettings: "⚙️ 設定・パスワード変更",
+    tabLiked: "❤️ いいねした投稿",
+    tabCommented: "💬 コメントした投稿",
+    tabBookmarked: "🔖 保存した投稿",
+    tabHistory: "🕒 閲覧履歴",
+    commentPlaceholder: "返信を入力...",
+    replyBtn: "返信",
+    recBadge: "✨ おすすめ",
+    alertLoginFirst: "この操作を行うにはログインが必要です！",
+    alertFillAll: "すべての項目を入力してください！",
+    alertSaved: "設定を保存しました！",
+    alertPwdChanged: "パスワードを更新しました！",
+    forumSuffix: " 掲示板",
+    emptyRecords: "まだ記録がありません！"
+  },
+  ko: {
+    appName: "🐾 반려동물 공유 플랫폼",
+    menuHome: "홈",
+    menuCommunity: "펫 커뮤니티",
+    menuAdoption: "유기동물 입양",
+    login: "로그인",
+    logout: "로그아웃",
+    welcomeTitle: "반려동물의 따뜻한 세상에 오신 것을 환영합니다",
+    welcomeSub: "반려동물 양육 경험을 나누거나 유기동물에게 따뜻한 가족을 찾아주세요",
+    communityTitle: "펫 커뮤니티",
+    communityDesc: "양육 노하우, 건강 질문 및 귀여운 일상 공유",
+    adoptionTitle: "유기동물 입양",
+    adoptionDesc: "유기동물 입양 정보 및 임시보호/입양 공고",
+    selectCategory: "반려동물 카테고리 선택",
+    priorityHint: "⭐ 키우는 반려동물이 상단에 고정되었습니다",
+    myPetBadge: "⭐ 내 반려동물",
+    backCategories: "← 카테고리로 돌아가기",
+    petNone: "없음",
+    cat: "고양이", dog: "강아지", hamster: "햄스터", parrot: "앵무새", fish: "물고기", others: "기타",
+    topicFood: "사료 추천", topicShare: "일상 공유", topicPetScience: "펫 상식", topicHealth: "건강 관리", topicTrain: "행동 훈련",
+    createPostTitle: "경험 공유 또는 질문하기",
+    postTitlePlaceholder: "제목 입력 (예: 아기 고양이 사료 교체 시 주의할 점은?)",
+    postContentPlaceholder: "양육 후기나 궁금한 점을 자유롭게 적어주세요...",
+    publishBtn: "게시글 올리기",
+    createAdoptTitle: "입양 공고 등록하기",
+    adoptNamePlaceholder: "이름 / 품종 (예: 치즈태비 - 레오)",
+    adoptLocationPlaceholder: "지역 (예: 서울시 강남구)",
+    adoptContactPlaceholder: "연락처 (카카오톡 ID 또는 전화번호)",
+    adoptDescPlaceholder: "나이, 성격, 건강 상태 및 입양 조건을 적어주세요...",
+    publishAdoptBtn: "입양 공고 등록",
+    loginModalTitle: "로그인 / 회원가입",
+    loginModalSub: "닉네임과 비밀번호를 입력해 바로 시작하세요",
+    usernamePlaceholder: "닉네임을 입력하세요",
+    passwordPlaceholder: "비밀번호를 입력하세요",
+    confirmLogin: "로그인 확인",
+    prefTitle: "🎯 맞춤형 반려동물 설정",
+    prefSub: "관심사와 반려동물을 선택하면 맞춤 피드를 구성해 드립니다!",
+    prefTopicsLabel: "1. 보고 싶은 콘텐츠 주제 (중복 선택 가능):",
+    prefPetsLabel: "2. 키우고 있는 반려동물 (커뮤니티 상단 고정):",
+    savePrefBtn: "저장하고 시작하기",
+    tabSettings: "⚙️ 설정 및 비밀번호 변경",
+    tabLiked: "❤️ 좋아요한 글",
+    tabCommented: "💬 댓글 단 글",
+    tabBookmarked: "🔖 북마크한 글",
+    tabHistory: "🕒 최근 본 기록",
+    commentPlaceholder: "댓글을 입력하세요...",
+    replyBtn: "등록",
+    recBadge: "✨ 맞춤 추천",
+    alertLoginFirst: "먼저 로그인해 주세요!",
+    alertFillAll: "모든 내용을 입력해 주세요!",
+    alertSaved: "설정이 저장되었습니다!",
+    alertPwdChanged: "비밀번호가 변경되었습니다!",
+    forumSuffix: " 게시판",
+    emptyRecords: "아직 기록이 없습니다!"
   }
 };
 
@@ -176,7 +286,7 @@ const defaultAdoptionPosts = [
 ];
 
 // 3. 系統狀態讀取 (localStorage)
-let currentLang = "zh";
+let currentLang = localStorage.getItem("pawpal_lang") || "zh";
 let currentCategory = "cat";
 let currentProfileTab = "settings";
 
@@ -187,6 +297,9 @@ let forumPosts = JSON.parse(localStorage.getItem("pawpal_forum_v2")) || defaultF
 let adoptionPosts = JSON.parse(localStorage.getItem("pawpal_adoption")) || defaultAdoptionPosts;
 
 window.onload = () => {
+  const selectEl = document.getElementById("langSelect");
+  if (selectEl) selectEl.value = currentLang;
+
   updateAuthUI();
   applyLanguage();
   renderCategoryGrid();
@@ -199,7 +312,12 @@ function saveAllData() {
   localStorage.setItem("pawpal_adoption", JSON.stringify(adoptionPosts));
 }
 
-// 4. 導覽列與頁面切換
+// 4. 導覽列與手機選單開關
+function closeMobileMenu() {
+  const navCollapse = document.getElementById("navCollapse");
+  if (navCollapse) navCollapse.classList.remove("open");
+}
+
 function navigateTo(viewName) {
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById(`view-${viewName}`).classList.add("active");
@@ -212,12 +330,17 @@ function navigateTo(viewName) {
   window.scrollTo(0, 0);
 }
 
-// 5. 多語系切換
-function toggleLanguage() {
-  currentLang = currentLang === "zh" ? "en" : "zh";
-  document.getElementById("langBtn").innerText = currentLang === "zh" ? "English" : "中文";
+// 5. 四國語言切換
+function changeLanguage(selectedLang) {
+  currentLang = i18n[selectedLang] ? selectedLang : "zh";
+  localStorage.setItem("pawpal_lang", currentLang);
+
+  const selectEl = document.getElementById("langSelect");
+  if (selectEl) selectEl.value = currentLang;
+
   applyLanguage();
   renderCategoryGrid();
+
   if (document.getElementById("view-forum").classList.contains("active")) {
     openForum(currentCategory);
   }
@@ -228,7 +351,7 @@ function toggleLanguage() {
 }
 
 function applyLanguage() {
-  const dict = i18n[currentLang];
+  const dict = i18n[currentLang] || i18n.zh;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.innerText = dict[key];
@@ -276,8 +399,6 @@ function handleLogin() {
   document.getElementById("passwordInput").value = "";
   closeLoginModal();
   updateAuthUI();
-
-  // 登入後開啟偏好設定彈窗
   openPreferenceModal();
 }
 
@@ -304,16 +425,13 @@ function updateAuthUI() {
   }
 }
 
-// 「無」與其他寵物的互斥勾選控制
 function handlePetCheckboxChange(groupId, changedCheckbox) {
   const checkboxes = document.querySelectorAll(`#${groupId} input[type="checkbox"]`);
   if (changedCheckbox.value === "none" && changedCheckbox.checked) {
-    // 勾選「無」時，取消其他所有寵物
     checkboxes.forEach(cb => {
       if (cb.value !== "none") cb.checked = false;
     });
   } else if (changedCheckbox.value !== "none" && changedCheckbox.checked) {
-    // 勾選任一寵物時，自動取消「無」
     checkboxes.forEach(cb => {
       if (cb.value === "none") cb.checked = false;
     });
@@ -343,12 +461,11 @@ function saveModalPreferences() {
   }
 }
 
-// 7. 寵物朋友圈分類頁（依據使用者飼養的寵物自動置頂，選「無」則不置頂）
+// 7. 寵物朋友圈分類頁
 function renderCategoryGrid() {
   const grid = document.getElementById("categoryGrid");
   const dict = i18n[currentLang];
   const rawPets = currentUser && usersDB[currentUser] ? usersDB[currentUser].pets : [];
-  // 排除 "none"，只取實際有飼養的寵物清單
   const ownedPets = rawPets.filter(p => p !== "none");
 
   const hintEl = document.getElementById("priorityHint");
@@ -358,7 +475,6 @@ function renderCategoryGrid() {
     hintEl.classList.add("hidden");
   }
 
-  // 將有養的寵物排在最前面
   const sortedCategories = [...baseCategories].sort((a, b) => {
     const aOwned = ownedPets.includes(a.id) ? 1 : 0;
     const bOwned = ownedPets.includes(b.id) ? 1 : 0;
@@ -377,7 +493,7 @@ function renderCategoryGrid() {
   }).join("");
 }
 
-// 8. 討論區、興趣推薦排序與社交互動（點讚、留言、收藏、瀏覽紀錄）
+// 8. 討論區與社交互動
 function openForum(category) {
   currentCategory = category;
   const dict = i18n[currentLang];
@@ -429,7 +545,6 @@ function buildPostCardHTML(post, userTopics = []) {
       <h4>${escapeHTML(post.title)}</h4>
       <p>${escapeHTML(post.content)}</p>
 
-      <!-- 點讚、留言數、收藏互動按鈕 -->
       <div class="action-bar" onclick="event.stopPropagation()">
         <button class="action-btn ${isLiked ? "active-like" : ""}" onclick="toggleLike(${post.id})">
           ${isLiked ? "❤️" : "🤍"} ${post.likes.length}
@@ -438,11 +553,10 @@ function buildPostCardHTML(post, userTopics = []) {
           💬 ${post.comments.length}
         </button>
         <button class="action-btn ${isBookmarked ? "active-bookmark" : ""}" onclick="toggleBookmark(${post.id})">
-          ${isBookmarked ? "🔖 已收藏" : "📑 收藏"}
+          ${isBookmarked ? "🔖" : "📑"}
         </button>
       </div>
 
-      <!-- 留言區 -->
       <div class="comment-section" onclick="event.stopPropagation()">
         ${post.comments.map(c => `
           <div class="comment-item"><strong>${escapeHTML(c.author)}：</strong>${escapeHTML(c.text)}</div>
@@ -561,11 +675,10 @@ function updateProfileSummary() {
   } else if (userObj.pets.length > 0) {
     petText = userObj.pets.map(p => dict[p]).join("、");
   } else {
-    petText = currentLang === "zh" ? "尚未選擇" : "None selected";
+    petText = dict.petNone;
   }
 
-  document.getElementById("profileSummary").innerText =
-    currentLang === "zh" ? `飼養毛孩：${petText}` : `My Pets: ${petText}`;
+  document.getElementById("profileSummary").innerText = `🐾 ${petText}`;
 }
 
 function switchProfileTab(tabName) {
@@ -607,9 +720,9 @@ function switchProfileTab(tabName) {
       </div>
 
       <div class="settings-card">
-        <h3>🔒 ${currentLang === "zh" ? "更改登入密碼" : "Change Password"}</h3>
-        <input type="password" id="newPasswordInput" placeholder="${currentLang === "zh" ? "輸入新密碼" : "Enter new password"}" />
-        <button class="btn-primary" onclick="changeUserPassword()">${currentLang === "zh" ? "更新密碼" : "Update Password"}</button>
+        <h3>🔒 ${dict.tabSettings}</h3>
+        <input type="password" id="newPasswordInput" placeholder="${dict.passwordPlaceholder}" />
+        <button class="btn-primary" onclick="changeUserPassword()">${dict.savePrefBtn}</button>
       </div>
     `;
     return;
