@@ -301,6 +301,7 @@ window.onload = () => {
   applyLanguage();
   renderCategoryGrid();
   renderAdoptionPosts();
+  const selectEl = document.getElementById("langSelect"); if (selectEl) selectEl.value = currentLang;
 };
 
 function saveAllData() {
