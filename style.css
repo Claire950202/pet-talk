@@ -23,15 +23,7 @@ body {
   line-height: 1.6;
 }
 
-<<<<<<< HEAD
-.hidden {
-  display: none !important;
-}
-
-//* 頂部主選單導覽列 */
-=======
 /* 頂部主選單導覽列 */
->>>>>>> 7312a1bcf45c4ad01bcf23322fcb830bd3f4bcfa
 .navbar {
   background-color: var(--primary-blue);
   color: var(--white);
@@ -55,16 +47,9 @@ body {
   font-size: 1.3rem;
   font-weight: bold;
   cursor: pointer;
-<<<<<<< HEAD
-  white-space: nowrap; /* 強制標題永遠保持一行不折行 */
-}
-
-/* 電腦版隱藏漢堡按鈕 */
-=======
   white-space: nowrap;
 }
 
->>>>>>> 7312a1bcf45c4ad01bcf23322fcb830bd3f4bcfa
 .hamburger-btn {
   display: none;
   background-color: rgba(255, 255, 255, 0.18);
@@ -107,94 +92,6 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-<<<<<<< HEAD
-}
-
-/* =========================================
-   手機版響應式版面優化 (單行標題 + 收合選單)
-   ========================================= */
-@media (max-width: 720px) {
-  .navbar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 10px 16px;
-  }
-
-  .nav-top-bar {
-    width: 100%;
-  }
-
-  .nav-brand {
-    font-size: 1.15rem; /* 手機版字體適中，確保單行不換行 */
-  }
-
-  .hamburger-btn {
-    display: block; /* 手機版顯示右側漢堡按鈕 */
-  }
-
-  /* 預設收起選單，點擊漢堡按鈕才展開 */
-  .nav-collapse {
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    margin-left: 0;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    gap: 12px;
-  }
-
-  .nav-collapse.open {
-    display: flex;
-  }
-
-  .main-menu {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .menu-item {
-    display: block;
-    padding: 10px 12px;
-    background-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .nav-actions {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 4px;
-  }
-
-  .nav-actions button {
-    flex: 1;
-  }
-
-  /* 手機版主內容區與表單微調 */
-  .container {
-    padding: 18px 14px;
-  }
-
-  .hero-text h1 {
-    font-size: 1.4rem;
-  }
-
-  .img-box {
-    width: 210px;
-    height: 210px;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .profile-header-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-=======
->>>>>>> 7312a1bcf45c4ad01bcf23322fcb830bd3f4bcfa
 }
 
 /* 導覽列四語下拉選單 */
