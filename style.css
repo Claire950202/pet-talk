@@ -2,8 +2,8 @@
   --primary-blue: #1e88e5;
   --dark-blue: #1565c0;
   --light-blue: #e3f2fd;
-  --bg-blue: #f4f9fd;
   --bg-blue: hsl(67, 100%, 87%);
+  --white: #ffffff;
   --text-dark: #263238;
   --text-muted: #607d8b;
   --border-color: #bbdefb;
@@ -18,7 +18,7 @@
 }
 
 body {
-  background-color: var(--bg-blue);
+  background-color: hsl(67, 100%, 87%) !important;
   color: var(--text-dark);
   line-height: 1.6;
 }
@@ -117,7 +117,7 @@ body {
 }
 
 .lang-select option {
-  background-color: var(--white);
+  background-color: #ffffff;
   color: var(--text-dark);
   font-weight: 600;
 }
@@ -127,7 +127,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--white);
+  background-color: #ffffff;
   color: var(--primary-blue);
   padding: 4px 12px 4px 6px;
   border-radius: 20px;
@@ -146,7 +146,7 @@ body {
   height: 28px;
   border-radius: 50%;
   background-color: var(--primary-blue);
-  color: var(--white);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -165,13 +165,13 @@ button {
 }
 
 .btn-primary {
-  background-color: var(--white);
+  background-color: #ffffff;
   color: var(--primary-blue);
 }
 
 .post-box .btn-primary, .modal .btn-primary, .settings-card .btn-primary {
   background-color: var(--primary-blue);
-  color: var(--white);
+  color: #ffffff;
 }
 
 .post-box .btn-primary:hover, .modal .btn-primary:hover, .settings-card .btn-primary:hover {
@@ -214,7 +214,7 @@ button {
 .hero-text h1 { color: var(--dark-blue); font-size: 1.8rem; margin-bottom: 6px; }
 .hero-text p { color: var(--text-muted); }
 
-/* 首頁雙卡片（大尺寸完整圓形插畫） */
+/* 首頁雙卡片（保持純白色框底） */
 .home-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -222,7 +222,7 @@ button {
 }
 
 .main-card {
-  background-color: var(--white);
+  background-color: #ffffff !important;
   border: 2px solid var(--border-color);
   border-radius: 24px;
   padding: 32px 20px;
@@ -245,7 +245,7 @@ button {
   border-radius: 50%;
   overflow: hidden;
   padding: 0;
-  background-color: transparent;
+  background-color: #ffffff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
@@ -286,7 +286,7 @@ button {
   font-weight: bold;
 }
 
-/* 寵物 6 大分類卡片（固定 3×2 排版＋放大插畫） */
+/* 寵物 6 大分類卡片（固定 3×2 排版＋純白色框底） */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -295,7 +295,7 @@ button {
 
 .cat-card {
   position: relative;
-  background-color: var(--white);
+  background-color: #ffffff !important;
   border: 2px solid var(--border-color);
   border-radius: 18px;
   padding: 24px 16px 20px;
@@ -311,7 +311,7 @@ button {
 
 .cat-card.pinned {
   border-color: var(--accent-gold);
-  background: linear-gradient(to bottom, #fffdf5, #ffffff);
+  background: linear-gradient(to bottom, #fffdf5, #ffffff) !important;
   box-shadow: 0 4px 12px rgba(255, 179, 0, 0.18);
 }
 
@@ -340,9 +340,9 @@ button {
   color: var(--text-dark);
 }
 
-/* 發文區塊與表單 */
+/* 發文區塊與表單（純白色框底） */
 .post-box, .settings-card {
-  background-color: var(--white);
+  background-color: #ffffff !important;
   border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 20px;
@@ -365,6 +365,7 @@ button {
   border: 1.5px solid var(--border-color);
   border-radius: 8px;
   font-size: 0.95rem;
+  background-color: #ffffff;
 }
 
 .post-box input:focus, .post-box textarea:focus, .post-box select:focus, .modal input:focus {
@@ -372,11 +373,11 @@ button {
   border-color: var(--primary-blue);
 }
 
-/* 貼文卡片與社交互動列 */
+/* 貼文卡片與社交互動列（純白色框底） */
 .feed-list { display: flex; flex-direction: column; gap: 16px; }
 
 .feed-card {
-  background-color: var(--white);
+  background-color: #ffffff !important;
   border-left: 5px solid var(--primary-blue);
   border-radius: 12px;
   padding: 18px;
@@ -467,11 +468,12 @@ button {
   padding: 6px 10px;
   border: 1px solid var(--border-color);
   border-radius: 6px;
+  background-color: #ffffff;
 }
 
-/* 個人中心頁面 */
+/* 個人中心頁面（純白色框底） */
 .profile-header-card {
-  background-color: var(--white);
+  background-color: #ffffff !important;
   border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 22px;
@@ -488,7 +490,7 @@ button {
   height: 60px;
   border-radius: 50%;
   background-color: var(--primary-blue);
-  color: var(--white);
+  color: #ffffff;
   font-size: 1.6rem;
   font-weight: bold;
   display: flex;
@@ -504,21 +506,21 @@ button {
 }
 
 .tab-btn {
-  background-color: var(--white);
+  background-color: #ffffff;
   color: var(--text-muted);
   border: 1px solid var(--border-color);
 }
 
 .tab-btn.active {
   background-color: var(--primary-blue);
-  color: var(--white);
+  color: #ffffff;
   border-color: var(--primary-blue);
 }
 
 .empty-state {
   text-align: center;
   padding: 40px 20px;
-  background-color: var(--white);
+  background-color: #ffffff !important;
   border-radius: 12px;
   color: var(--text-muted);
 }
@@ -538,7 +540,7 @@ button {
 .modal.show { display: flex; }
 
 .modal-content {
-  background-color: var(--white);
+  background-color: #ffffff !important;
   padding: 26px;
   border-radius: 16px;
   width: 100%;
@@ -574,7 +576,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: var(--bg-blue);
+  background-color: #f4f9fd;
   border: 1.5px solid var(--border-color);
   padding: 6px 12px;
   border-radius: 20px;
