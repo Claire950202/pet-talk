@@ -253,6 +253,34 @@ button {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
+/* 導覽列語言下拉選單樣式 */
+.lang-select {
+  width: auto;
+  margin-bottom: 0;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border: 1.5px solid var(--white);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s;
+}
+
+.lang-select:hover, .lang-select:focus {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: var(--white);
+}
+
+/* 下拉展開後的選項底色與文字顏色（避免白底白字看不見） */
+.lang-select option {
+  background-color: var(--white);
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
 .btn-back {
   background-color: var(--light-blue);
   color: var(--dark-blue);
