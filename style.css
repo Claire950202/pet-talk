@@ -668,4 +668,8 @@ button {
     align-items: flex-start;
     gap: 14px;
   }
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
 }
