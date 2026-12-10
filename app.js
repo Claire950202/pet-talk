@@ -321,15 +321,26 @@ function navigateTo(viewName) {
   if (viewName === "categories") renderCategoryGrid();
   window.scrollTo(0, 0);
 }
-// 手機版漢堡選單開關
-function toggleMobileMenu() {
-  const navCollapse = document.getElementById("navCollapse");
-  if (navCollapse) navCollapse.classList.toggle("open");
-}
+// 初始化時讀取上次選擇的語言
+currentLang = localStorage.getItem("pawpal_lang") || "zh";
 
-function closeMobileMenu() {
-  const navCollapse = document.getElementById("navCollapse");
-  if (navCollapse) navCollapse.classList.remove("open");
+function changeLanguage(selectedLang) {
+  currentLang = selectedLang;
+  localStorage.setItem("pawpal_lang", currentLang);
+
+  const selectEl = document.getElementById("langSelect");
+  if (selectEl) selectEl.value = currentLang;
+
+  applyLanguage();
+  renderCategoryGrid();
+
+  if (document.getElementById("view-forum").classList.contains("active")) {
+    openForum(currentCategory);
+  }
+  if (document.getElementById("view-profile").classList.contains("active")) {
+    updateProfileSummary();
+    switchProfileTab(currentProfileTab);
+  }
 }
 
 // 5. 多語系切換
