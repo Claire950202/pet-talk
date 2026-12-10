@@ -1,4 +1,4 @@
-// 1. 中英文語言包
+// 1. 四國語言包 (繁體中文、English、日本語、한국어)
 const i18n = {
   zh: {
     appName: "🐾 PawPal 寵物友伴",
@@ -109,7 +109,7 @@ const i18n = {
     alertPwdChanged: "Password updated successfully!",
     forumSuffix: " Forum",
     emptyRecords: "No records found yet!"
-  }
+  },
   ja: {
     appName: "🐾 PawPal ペット仲間",
     menuHome: "ホーム",
@@ -286,7 +286,7 @@ const defaultAdoptionPosts = [
 ];
 
 // 3. 系統狀態讀取 (localStorage)
-let currentLang = "zh";
+let currentLang = localStorage.getItem("pawpal_lang") || "zh";
 let currentCategory = "cat";
 let currentProfileTab = "settings";
 
@@ -297,11 +297,13 @@ let forumPosts = JSON.parse(localStorage.getItem("pawpal_forum_v2")) || defaultF
 let adoptionPosts = JSON.parse(localStorage.getItem("pawpal_adoption")) || defaultAdoptionPosts;
 
 window.onload = () => {
+  const selectEl = document.getElementById("langSelect");
+  if (selectEl) selectEl.value = currentLang;
+
   updateAuthUI();
   applyLanguage();
   renderCategoryGrid();
   renderAdoptionPosts();
-  const selectEl = document.getElementById("langSelect"); if (selectEl) selectEl.value = currentLang;
 };
 
 function saveAllData() {
@@ -322,11 +324,10 @@ function navigateTo(viewName) {
   if (viewName === "categories") renderCategoryGrid();
   window.scrollTo(0, 0);
 }
-// 初始化時讀取上次選擇的語言
-currentLang = localStorage.getItem("pawpal_lang") || "zh";
 
+// 5. 多語系下拉切換
 function changeLanguage(selectedLang) {
-  currentLang = selectedLang;
+  currentLang = i18n[selectedLang] ? selectedLang : "zh";
   localStorage.setItem("pawpal_lang", currentLang);
 
   const selectEl = document.getElementById("langSelect");
@@ -344,23 +345,8 @@ function changeLanguage(selectedLang) {
   }
 }
 
-// 5. 多語系切換
-function toggleLanguage() {
-  currentLang = currentLang === "zh" ? "en" : "zh";
-  document.getElementById("langBtn").innerText = currentLang === "zh" ? "English" : "中文";
-  applyLanguage();
-  renderCategoryGrid();
-  if (document.getElementById("view-forum").classList.contains("active")) {
-    openForum(currentCategory);
-  }
-  if (document.getElementById("view-profile").classList.contains("active")) {
-    updateProfileSummary();
-    switchProfileTab(currentProfileTab);
-  }
-}
-
 function applyLanguage() {
-  const dict = i18n[currentLang];
+  const dict = i18n[currentLang] || i18n.zh;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.innerText = dict[key];
@@ -408,8 +394,6 @@ function handleLogin() {
   document.getElementById("passwordInput").value = "";
   closeLoginModal();
   updateAuthUI();
-
-  // 登入後開啟偏好設定彈窗
   openPreferenceModal();
 }
 
@@ -436,16 +420,13 @@ function updateAuthUI() {
   }
 }
 
-// 「無」與其他寵物的互斥勾選控制
 function handlePetCheckboxChange(groupId, changedCheckbox) {
   const checkboxes = document.querySelectorAll(`#${groupId} input[type="checkbox"]`);
   if (changedCheckbox.value === "none" && changedCheckbox.checked) {
-    // 勾選「無」時，取消其他所有寵物
     checkboxes.forEach(cb => {
       if (cb.value !== "none") cb.checked = false;
     });
   } else if (changedCheckbox.value !== "none" && changedCheckbox.checked) {
-    // 勾選任一寵物時，自動取消「無」
     checkboxes.forEach(cb => {
       if (cb.value === "none") cb.checked = false;
     });
@@ -475,12 +456,11 @@ function saveModalPreferences() {
   }
 }
 
-// 7. 寵物朋友圈分類頁（依據使用者飼養的寵物自動置頂，選「無」則不置頂）
+// 7. 寵物朋友圈分類頁
 function renderCategoryGrid() {
   const grid = document.getElementById("categoryGrid");
   const dict = i18n[currentLang];
   const rawPets = currentUser && usersDB[currentUser] ? usersDB[currentUser].pets : [];
-  // 排除 "none"，只取實際有飼養的寵物清單
   const ownedPets = rawPets.filter(p => p !== "none");
 
   const hintEl = document.getElementById("priorityHint");
@@ -490,7 +470,6 @@ function renderCategoryGrid() {
     hintEl.classList.add("hidden");
   }
 
-  // 將有養的寵物排在最前面
   const sortedCategories = [...baseCategories].sort((a, b) => {
     const aOwned = ownedPets.includes(a.id) ? 1 : 0;
     const bOwned = ownedPets.includes(b.id) ? 1 : 0;
@@ -509,7 +488,7 @@ function renderCategoryGrid() {
   }).join("");
 }
 
-// 8. 討論區、興趣推薦排序與社交互動（點讚、留言、收藏、瀏覽紀錄）
+// 8. 討論區與社交互動
 function openForum(category) {
   currentCategory = category;
   const dict = i18n[currentLang];
@@ -561,7 +540,6 @@ function buildPostCardHTML(post, userTopics = []) {
       <h4>${escapeHTML(post.title)}</h4>
       <p>${escapeHTML(post.content)}</p>
 
-      <!-- 點讚、留言數、收藏互動按鈕 -->
       <div class="action-bar" onclick="event.stopPropagation()">
         <button class="action-btn ${isLiked ? "active-like" : ""}" onclick="toggleLike(${post.id})">
           ${isLiked ? "❤️" : "🤍"} ${post.likes.length}
@@ -570,11 +548,10 @@ function buildPostCardHTML(post, userTopics = []) {
           💬 ${post.comments.length}
         </button>
         <button class="action-btn ${isBookmarked ? "active-bookmark" : ""}" onclick="toggleBookmark(${post.id})">
-          ${isBookmarked ? "🔖 已收藏" : "📑 收藏"}
+          ${isBookmarked ? "🔖" : "📑"}
         </button>
       </div>
 
-      <!-- 留言區 -->
       <div class="comment-section" onclick="event.stopPropagation()">
         ${post.comments.map(c => `
           <div class="comment-item"><strong>${escapeHTML(c.author)}：</strong>${escapeHTML(c.text)}</div>
@@ -693,11 +670,10 @@ function updateProfileSummary() {
   } else if (userObj.pets.length > 0) {
     petText = userObj.pets.map(p => dict[p]).join("、");
   } else {
-    petText = currentLang === "zh" ? "尚未選擇" : "None selected";
+    petText = dict.petNone;
   }
 
-  document.getElementById("profileSummary").innerText =
-    currentLang === "zh" ? `飼養毛孩：${petText}` : `My Pets: ${petText}`;
+  document.getElementById("profileSummary").innerText = `🐾 ${petText}`;
 }
 
 function switchProfileTab(tabName) {
@@ -739,9 +715,9 @@ function switchProfileTab(tabName) {
       </div>
 
       <div class="settings-card">
-        <h3>🔒 ${currentLang === "zh" ? "更改登入密碼" : "Change Password"}</h3>
-        <input type="password" id="newPasswordInput" placeholder="${currentLang === "zh" ? "輸入新密碼" : "Enter new password"}" />
-        <button class="btn-primary" onclick="changeUserPassword()">${currentLang === "zh" ? "更新密碼" : "Update Password"}</button>
+        <h3>🔒 ${dict.tabSettings}</h3>
+        <input type="password" id="newPasswordInput" placeholder="${dict.passwordPlaceholder}" />
+        <button class="btn-primary" onclick="changeUserPassword()">${dict.savePrefBtn}</button>
       </div>
     `;
     return;
