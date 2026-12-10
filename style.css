@@ -285,11 +285,11 @@ button {
   font-weight: bold;
 }
 
-/* 寵物 6 大分類卡片 */
+/* 寵物 6 大分類卡片（固定每排 3 個） */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
 }
 
 .cat-card {
