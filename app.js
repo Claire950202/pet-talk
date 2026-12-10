@@ -1,7 +1,7 @@
 // 1. 四國語言包 (繁體中文、English、日本語、한국어)
 const i18n = {
   zh: {
-    appName: "🐾 PawPal 寵物友伴",
+    appName: "🐾 毛小孩分享平台",
     menuHome: "首頁",
     menuCommunity: "寵物朋友圈",
     menuAdoption: "寵物尋家",
@@ -56,7 +56,7 @@ const i18n = {
     emptyRecords: "目前還沒有任何紀錄喔！"
   },
   en: {
-    appName: "🐾 PawPal",
+    appName: "🐾 Furkids Sharing Platform",
     menuHome: "Home",
     menuCommunity: "Community",
     menuAdoption: "Adoption",
@@ -111,7 +111,7 @@ const i18n = {
     emptyRecords: "No records found yet!"
   },
   ja: {
-    appName: "🐾 PawPal ペット仲間",
+    appName: "🐾 ペット共有プラットフォーム",
     menuHome: "ホーム",
     menuCommunity: "ペット広場",
     menuAdoption: "里親募集",
@@ -166,7 +166,7 @@ const i18n = {
     emptyRecords: "まだ記録がありません！"
   },
   ko: {
-    appName: "🐾 PawPal 펫 커뮤니티",
+    appName: "🐾 반려동물 공유 플랫폼",
     menuHome: "홈",
     menuCommunity: "펫 커뮤니티",
     menuAdoption: "유기동물 입양",
