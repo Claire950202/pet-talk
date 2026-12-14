@@ -2,7 +2,7 @@
   --primary-blue: #1e88e5;
   --dark-blue: #1565c0;
   --light-blue: #e3f2fd;
-  --bg-blue: hsl(65, 100%, 88%);
+  --bg-blue: hsl(67, 100%, 87%);
   --white: #ffffff;
   --text-dark: #263238;
   --text-muted: #607d8b;
@@ -357,7 +357,7 @@ button {
   gap: 10px;
 }
 
-.post-box input, .post-box textarea, .post-box select,
+.post-box input[type="text"], .post-box textarea, .post-box select,
 .modal input, .settings-card input {
   width: 100%;
   padding: 10px 12px;
@@ -371,6 +371,82 @@ button {
 .post-box input:focus, .post-box textarea:focus, .post-box select:focus, .modal input:focus {
   outline: none;
   border-color: var(--primary-blue);
+}
+
+/* 照片上傳與預覽區樣式 */
+.upload-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--light-blue);
+  color: var(--dark-blue);
+  border: 1.5px dashed var(--primary-blue);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.upload-btn:hover {
+  background-color: #bbdefb;
+}
+
+.image-preview-box {
+  position: relative;
+  display: inline-block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.image-preview-box img {
+  display: block;
+  max-width: 240px;
+  max-height: 200px;
+  object-fit: cover;
+}
+
+.remove-img-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-img-btn:hover {
+  background-color: #e53935;
+}
+
+/* 貼文內的附圖顯示 */
+.post-attached-img {
+  margin-top: 12px;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #e3f2fd;
+  display: block;
 }
 
 /* 貼文卡片與社交互動列（純白色框底） */
