@@ -23,12 +23,14 @@ const i18n = {
     createPostTitle: "分享經驗或發問",
     postTitlePlaceholder: "輸入標題（例如：幼貓換食要注意什麼？）",
     postContentPlaceholder: "寫下你的養寵心得或遇到的問題...",
+    uploadPhotoBtn: "📷 上傳毛孩照片（選填）",
     publishBtn: "發布貼文",
     createAdoptTitle: "發布待領養毛孩資訊",
     adoptNamePlaceholder: "毛孩小名 / 品種（如：橘貓-小橘）",
     adoptLocationPlaceholder: "所在縣市（如：台北市文山區）",
     adoptContactPlaceholder: "聯絡方式（Line ID 或電話）",
     adoptDescPlaceholder: "描述毛孩的年齡、個性、健康狀況與領養條件...",
+    uploadAdoptPhotoBtn: "📷 上傳待領養毛孩照片（選填）",
     publishAdoptBtn: "發布領養文",
     loginModalTitle: "會員登入 / 註冊",
     loginModalSub: "輸入暱稱與密碼即可快速登入體驗",
@@ -78,12 +80,14 @@ const i18n = {
     createPostTitle: "Share Experience or Ask a Question",
     postTitlePlaceholder: "Post title (e.g., Tips for switching kitten food?)",
     postContentPlaceholder: "Write your experience or question here...",
+    uploadPhotoBtn: "📷 Upload Pet Photo (Optional)",
     publishBtn: "Publish Post",
     createAdoptTitle: "Post a Pet for Adoption",
     adoptNamePlaceholder: "Pet Name / Breed (e.g., Ginger Tabby - Leo)",
     adoptLocationPlaceholder: "City / District (e.g., Taipei City)",
     adoptContactPlaceholder: "Contact Info (Line ID / Phone / Email)",
     adoptDescPlaceholder: "Describe age, personality, health & adoption requirements...",
+    uploadAdoptPhotoBtn: "📷 Upload Adoption Photo (Optional)",
     publishAdoptBtn: "Publish Adoption",
     loginModalTitle: "Member Login / Register",
     loginModalSub: "Enter a nickname and password to get started",
@@ -133,12 +137,14 @@ const i18n = {
     createPostTitle: "経験をシェア・質問する",
     postTitlePlaceholder: "タイトルを入力（例：子猫のフード切り替えの注意点は？）",
     postContentPlaceholder: "飼育の感想や相談したいことを書いてください...",
+    uploadPhotoBtn: "📷 ペット写真をアップロード（任意）",
     publishBtn: "投稿する",
     createAdoptTitle: "里親募集情報を投稿する",
     adoptNamePlaceholder: "名前 / 種類（例：茶トラ猫・レオ）",
     adoptLocationPlaceholder: "地域（例：東京都渋谷区）",
     adoptContactPlaceholder: "連絡先（LINE ID やメールアドレス）",
     adoptDescPlaceholder: "年齢、性格、健康状態、譲渡条件などを入力...",
+    uploadAdoptPhotoBtn: "📷 里親募集の写真をアップロード（任意）",
     publishAdoptBtn: "募集を投稿",
     loginModalTitle: "ログイン / 新規登録",
     loginModalSub: "ニックネームとパスワードを入力して始めましょう",
@@ -188,12 +194,14 @@ const i18n = {
     createPostTitle: "경험 공유 또는 질문하기",
     postTitlePlaceholder: "제목 입력 (예: 아기 고양이 사료 교체 시 주의할 점은?)",
     postContentPlaceholder: "양육 후기나 궁금한 점을 자유롭게 적어주세요...",
+    uploadPhotoBtn: "📷 반려동물 사진 업로드 (선택)",
     publishBtn: "게시글 올리기",
     createAdoptTitle: "입양 공고 등록하기",
     adoptNamePlaceholder: "이름 / 품종 (예: 치즈태비 - 레오)",
     adoptLocationPlaceholder: "지역 (예: 서울시 강남구)",
     adoptContactPlaceholder: "연락처 (카카오톡 ID 또는 전화번호)",
     adoptDescPlaceholder: "나이, 성격, 건강 상태 및 입양 조건을 적어주세요...",
+    uploadAdoptPhotoBtn: "📷 입양 동물 사진 업로드 (선택)",
     publishAdoptBtn: "입양 공고 등록",
     loginModalTitle: "로그인 / 회원가입",
     loginModalSub: "닉네임과 비밀번호를 입력해 바로 시작하세요",
@@ -242,6 +250,7 @@ const defaultForumPosts = [
     author: "愛貓小美",
     title: "【寵物科普】為什麼貓咪喜歡把桌上的東西推下去？",
     content: "其實這是貓咪天生的狩獵本能！牠們會用肉墊測試物體會不會動，同時也是吸引鏟屎官注意力的小把戲喔。",
+    image: "",
     time: "2026-12-09 14:20",
     likes: ["資深貓奴"],
     bookmarks: [],
@@ -254,6 +263,7 @@ const defaultForumPosts = [
     author: "橘貓阿肥媽",
     title: "挑嘴成貓的無穀飼料推薦清單分享",
     content: "試了五六款飼料，整理出幾款適口性高、低碳水且便便不會太臭的無穀主食糧給大家參考！",
+    image: "",
     time: "2026-12-09 15:10",
     likes: [],
     bookmarks: [],
@@ -266,6 +276,7 @@ const defaultForumPosts = [
     author: "柴犬阿福爸",
     title: "帶阿福去河濱公園奔跑的週末日常",
     content: "天氣放晴立刻帶阿福去草地放電，跑完回家直接睡翻，分享幾張可愛笑容！",
+    image: "",
     time: "2026-12-09 16:05",
     likes: [],
     bookmarks: [],
@@ -281,6 +292,7 @@ const defaultAdoptionPosts = [
     location: "台北市文山區",
     contact: "Line ID: lin_rescue88",
     desc: "在公園附近救援的親人小黑狗，已完成第一劑疫苗與體內外驅蟲，個性活潑愛撒嬌，希望尋找有耐心、不棄養的家庭。",
+    image: "",
     time: "2026-12-09 11:30"
   }
 ];
@@ -289,6 +301,9 @@ const defaultAdoptionPosts = [
 let currentLang = localStorage.getItem("pawpal_lang") || "zh";
 let currentCategory = "cat";
 let currentProfileTab = "settings";
+
+let pendingPostImage = "";
+let pendingAdoptImage = "";
 
 let usersDB = JSON.parse(localStorage.getItem("pawpal_users_db")) || {};
 let currentUser = localStorage.getItem("pawpal_current_user") || null;
@@ -307,9 +322,63 @@ window.onload = () => {
 };
 
 function saveAllData() {
-  localStorage.setItem("pawpal_users_db", JSON.stringify(usersDB));
-  localStorage.setItem("pawpal_forum_v2", JSON.stringify(forumPosts));
-  localStorage.setItem("pawpal_adoption", JSON.stringify(adoptionPosts));
+  try {
+    localStorage.setItem("pawpal_users_db", JSON.stringify(usersDB));
+    localStorage.setItem("pawpal_forum_v2", JSON.stringify(forumPosts));
+    localStorage.setItem("pawpal_adoption", JSON.stringify(adoptionPosts));
+  } catch (e) {
+    alert(currentLang === "zh" ? "瀏覽器儲存空間已滿，請嘗試刪除舊貼文或使用較小的圖片！" : "Storage quota exceeded!");
+  }
+}
+
+// 圖片上傳與自動壓縮處理（確保 localStorage 順暢儲存）
+function handleImageUpload(inputEl, previewBoxId, previewImgId, targetType) {
+  const file = inputEl.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (event) {
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      const maxWidth = 800;
+      let width = img.width;
+      let height = img.height;
+
+      if (width > maxWidth) {
+        height = Math.round((height * maxWidth) / width);
+        width = maxWidth;
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+      if (targetType === "post") {
+        pendingPostImage = compressedDataUrl;
+      } else {
+        pendingAdoptImage = compressedDataUrl;
+      }
+
+      document.getElementById(previewImgId).src = compressedDataUrl;
+      document.getElementById(previewBoxId).classList.remove("hidden");
+    };
+    img.src = event.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearUploadedImage(inputId, previewBoxId, targetType) {
+  const inputEl = document.getElementById(inputId);
+  if (inputEl) inputEl.value = "";
+  document.getElementById(previewBoxId).classList.add("hidden");
+  if (targetType === "post") {
+    pendingPostImage = "";
+  } else {
+    pendingAdoptImage = "";
+  }
 }
 
 // 4. 導覽列與手機選單開關
@@ -544,6 +613,7 @@ function buildPostCardHTML(post, userTopics = []) {
       </div>
       <h4>${escapeHTML(post.title)}</h4>
       <p>${escapeHTML(post.content)}</p>
+      ${post.image ? `<img src="${post.image}" alt="貼文照片" class="post-attached-img" />` : ""}
 
       <div class="action-bar" onclick="event.stopPropagation()">
         <button class="action-btn ${isLiked ? "active-like" : ""}" onclick="toggleLike(${post.id})">
@@ -586,6 +656,7 @@ function submitForumPost() {
     author: currentUser,
     title,
     content,
+    image: pendingPostImage,
     time: new Date().toLocaleString(),
     likes: [],
     bookmarks: [],
@@ -596,6 +667,7 @@ function submitForumPost() {
   saveAllData();
   document.getElementById("postTitleInput").value = "";
   document.getElementById("postContentInput").value = "";
+  clearUploadedImage("postImageInput", "postImagePreviewBox", "post");
   renderForumPosts();
 }
 
@@ -778,6 +850,7 @@ function renderAdoptionPosts() {
       <span class="topic-badge">📍 ${escapeHTML(item.location)}</span>
       <h4>${escapeHTML(item.petName)}</h4>
       <p>${escapeHTML(item.desc)}</p>
+      ${item.image ? `<img src="${item.image}" alt="待領養毛孩照片" class="post-attached-img" />` : ""}
       <p style="margin-top:8px; color:#1565c0; font-weight:600;">📞 ${escapeHTML(item.contact)}</p>
     </div>
   `).join("");
@@ -800,6 +873,7 @@ function submitAdoptionPost() {
     location,
     contact,
     desc,
+    image: pendingAdoptImage,
     time: new Date().toLocaleString()
   });
 
@@ -808,6 +882,7 @@ function submitAdoptionPost() {
   document.getElementById("adoptLocationInput").value = "";
   document.getElementById("adoptContactInput").value = "";
   document.getElementById("adoptDescInput").value = "";
+  clearUploadedImage("adoptImageInput", "adoptImagePreviewBox", "adopt");
   renderAdoptionPosts();
 }
 
