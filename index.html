@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🐾 毛小孩分享平台 - 寵物朋友圈與領養平台</title>
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
 </head>
 <body>
   <!-- 頂部主選單導覽列 -->
@@ -95,6 +95,17 @@
           </select>
         </div>
         <textarea id="postContentInput" rows="3" data-i18n-placeholder="postContentPlaceholder" placeholder="寫下你的養寵心得或遇到的問題..."></textarea>
+
+        <!-- 上傳照片欄（討論區） -->
+        <div class="upload-row">
+          <label for="postImageInput" class="upload-btn" data-i18n="uploadPhotoBtn">📷 上傳毛孩照片（選填）</label>
+          <input type="file" id="postImageInput" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'postImagePreviewBox', 'postImagePreview', 'post')" />
+          <div id="postImagePreviewBox" class="image-preview-box hidden">
+            <img id="postImagePreview" src="" alt="預覽照片" />
+            <button type="button" class="remove-img-btn" onclick="clearUploadedImage('postImageInput', 'postImagePreviewBox', 'post')" title="移除照片">&times;</button>
+          </div>
+        </div>
+
         <button class="btn-primary" onclick="submitForumPost()" data-i18n="publishBtn">發布貼文</button>
       </div>
 
@@ -115,6 +126,17 @@
         </div>
         <input type="text" id="adoptContactInput" data-i18n-placeholder="adoptContactPlaceholder" placeholder="聯絡方式（Line ID 或電話）" />
         <textarea id="adoptDescInput" rows="3" data-i18n-placeholder="adoptDescPlaceholder" placeholder="描述毛孩的年齡、個性、健康狀況與領養條件..."></textarea>
+
+        <!-- 上傳照片欄（領養專區） -->
+        <div class="upload-row">
+          <label for="adoptImageInput" class="upload-btn" data-i18n="uploadAdoptPhotoBtn">📷 上傳待領養毛孩照片（選填）</label>
+          <input type="file" id="adoptImageInput" accept="image/*" class="hidden" onchange="handleImageUpload(this, 'adoptImagePreviewBox', 'adoptImagePreview', 'adopt')" />
+          <div id="adoptImagePreviewBox" class="image-preview-box hidden">
+            <img id="adoptImagePreview" src="" alt="預覽照片" />
+            <button type="button" class="remove-img-btn" onclick="clearUploadedImage('adoptImageInput', 'adoptImagePreviewBox', 'adopt')" title="移除照片">&times;</button>
+          </div>
+        </div>
+
         <button class="btn-primary" onclick="submitAdoptionPost()" data-i18n="publishAdoptBtn">發布領養文</button>
       </div>
 
@@ -192,6 +214,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
